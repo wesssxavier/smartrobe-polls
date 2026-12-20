@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unsubscribe · Smartrobe</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --bg:#FAF9F6; --ink:#252723; --muted:#6B6B66; --line:#E6E4DE; --btn:#252723; --btnInk:#FAF9F6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1B1C19; --ink:#FAF9F6; --muted:#A9A8A2; --line:#33352F; --btn:#FAF9F6; --btnInk:#1B1C19; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:480px; margin:0 auto; padding:calc(24px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom)); }
+  .brand { display:flex; align-items:center; gap:8px; font-weight:600; letter-spacing:-.3px; font-size:18px; color:var(--ink); text-decoration:none; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:30px; line-height:1.15; letter-spacing:-.5px; margin:40px 0 10px; }
+  p { margin:0 0 16px; }
+  .muted { color:var(--muted); font-size:14px; }
+  button { appearance:none; border:0; border-radius:12px; background:var(--btn); color:var(--btnInk); font:600 16px/1 inherit; font-family:inherit; min-height:50px; width:100%; cursor:pointer; margin-top:8px; }
+  button[disabled] { opacity:.6; cursor:default; }
+  .hidden { display:none; }
+  footer { margin-top:44px; border-top:1px solid var(--line); padding-top:18px; }
+  a { color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="https://smartrobe.com" aria-label="Smartrobe">
+    <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 23 C59 13 44 11 36 20 C27 30 31 41 43 48 L80 69 C90 75 86 87 75 87 H23 C12 87 8 75 18 69 L32 61" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    smartrobe
+  </a>
+
+  <section id="ask">
+    <h1 data-t="askTitle">Stop Smartrobe emails?</h1>
+    <p data-t="askBody">You won’t get style tips or news by email any more. Account emails, like password resets, still arrive.</p>
+    <button id="go" type="button" data-t="askButton">Unsubscribe</button>
+  </section>
+
+  <section id="done" class="hidden" aria-live="polite">
+    <h1 data-t="doneTitle">You’re unsubscribed</h1>
+    <p data-t="doneBody">No more marketing emails. To turn them back on, open Smartrobe › Settings › Preferences.</p>
+  </section>
+
+  <section id="bad" class="hidden" aria-live="polite">
+    <h1 data-t="badTitle">This link doesn’t work</h1>
+    <p data-t="badBody">Turn emails off in Smartrobe › Settings › Preferences, or write to support@smartrobe.com.</p>
+  </section>
+
+  <p id="err" class="muted hidden" aria-live="polite" data-t="error">Something went wrong. Please try again.</p>
+
+  <footer>
+    <p class="muted">Smartrobe Holdings LLC · <a href="mailto:support@smartrobe.com">support@smartrobe.com</a> · <a href="https://smartrobe.com/privacy">Privacy</a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  var T = {
+    es: { askTitle:'¿Dejar de recibir emails de Smartrobe?', askBody:'Ya no recibirás consejos de estilo ni novedades por email. Los emails de tu cuenta, como restablecer la contraseña, seguirán llegando.', askButton:'Darme de baja', doneTitle:'Te has dado de baja', doneBody:'No recibirás más emails promocionales. Para volver a activarlos, abre Smartrobe › Ajustes › Preferencias.', badTitle:'Este enlace no funciona', badBody:'Desactiva los emails en Smartrobe › Ajustes › Preferencias, o escribe a support@smartrobe.com.', error:'Algo salió mal. Inténtalo de nuevo.' },
+    'pt-BR': { askTitle:'Parar de receber emails da Smartrobe?', askBody:'Você não vai mais receber dicas de estilo nem novidades por email. Os emails da sua conta, como redefinição de senha, continuam chegando.', askButton:'Cancelar inscrição', doneTitle:'Inscrição cancelada', doneBody:'Você não vai mais receber emails promocionais. Para ativar de novo, abra Smartrobe › Ajustes › Preferências.', badTitle:'Este link não funciona', badBody:'Desative os emails em Smartrobe › Ajustes › Preferências, ou escreva para support@smartrobe.com.', error:'Algo deu errado. Tente de novo.' },
+    'pt-PT': { askTitle:'Deixar de receber emails da Smartrobe?', askBody:'Deixas de receber dicas de estilo e novidades por email. Os emails da tua conta, como a reposição da palavra-passe, continuam a chegar.', askButton:'Cancelar subscrição', doneTitle:'Subscrição cancelada', doneBody:'Não vais receber mais emails promocionais. Para voltar a ativá-los, abre Smartrobe › Definições › Preferências.', badTitle:'Esta ligação não funciona', badBody:'Desativa os emails em Smartrobe › Definições › Preferências, ou escreve para support@smartrobe.com.', error:'Algo correu mal. Tenta outra vez.' },
+    fr: { askTitle:'Ne plus recevoir les e-mails de Smartrobe ?', askBody:'Vous ne recevrez plus de conseils de style ni de nouveautés par e-mail. Les e-mails liés à votre compte, comme la réinitialisation du mot de passe, continueront d’arriver.', askButton:'Me désabonner', doneTitle:'Vous êtes désabonné(e)', doneBody:'Plus d’e-mails promotionnels. Pour les réactiver, ouvrez Smartrobe › Réglages › Préférences.', badTitle:'Ce lien ne fonctionne pas', badBody:'Désactivez les e-mails dans Smartrobe › Réglages › Préférences, ou écrivez à support@smartrobe.com.', error:'Une erreur s’est produite. Veuillez réessayer.' }
+  };
+  var q = new URLSearchParams(location.search);
+  var langs = [q.get('l')].concat(navigator.languages || [navigator.language]).filter(Boolean);
+  var dict = null;
+  for (var i = 0; i < langs.length && !dict; i++) {
+    var l = String(langs[i]);
+    if (/^pt-(PT|AO|MZ)/i.test(l)) dict = T['pt-PT'];
+    else if (/^pt/i.test(l)) dict = T['pt-BR'];
+    else if (/^es/i.test(l)) dict = T.es;
+    else if (/^fr/i.test(l)) dict = T.fr;
+    else if (/^en/i.test(l)) break;
+  }
+  if (dict) {
+    document.documentElement.lang = langs[0];
+    document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (dict[k]) el.textContent = dict[k]; });
+  }
+
+  var show = function (id) { ['ask', 'done', 'bad'].forEach(function (s) { document.getElementById(s).classList.toggle('hidden', s !== id); }); };
+  var e = q.get('e'), t = q.get('t');
+  if (!e || !t) { show('bad'); return; }
+
+  // A button, not an automatic unsubscribe: mail scanners open links, and must not unsubscribe people.
+  var btn = document.getElementById('go');
+  btn.addEventListener('click', function () {
+    btn.disabled = true;
+    document.getElementById('err').classList.add('hidden');
+    fetch('https://mfzmlpzyrrectpuxhddg.supabase.co/functions/v1/email-unsubscribe?e=' + encodeURIComponent(e) + '&t=' + encodeURIComponent(t), {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}'
+    }).then(function (r) {
+      if (r.ok) return show('done');
+      if (r.status === 400) return show('bad');
+      throw new Error(String(r.status));
+    }).catch(function () {
+      btn.disabled = false;
+      document.getElementById('err').classList.remove('hidden');
+    });
+  });
+})();
+</script>
+</body>
+</html>
