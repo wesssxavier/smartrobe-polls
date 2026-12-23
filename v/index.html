@@ -139,12 +139,24 @@
   };
 
   var current = null;
+  // The choice only counts (and is remembered) once the server took it. One vote at a time.
+  var sending = false;
   var vote = function (key) {
-    myVote = key;
-    try { localStorage.setItem('smartrobe.vote.' + slug, key); } catch (e) {}
+    if (sending) return;
+    sending = true;
+    Array.prototype.forEach.call(app.querySelectorAll('.option'), function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-key') === key ? 'true' : 'false');
+    });
     rpc('vote_poll', { p_slug: slug, p_option: key, p_voter: voter })
-      .then(function (poll) { current = poll; render(poll, T.thanks); })
-      .catch(function () { render(current, T.error); });
+      .then(function (poll) {
+        if (!poll) throw new Error('missing');
+        myVote = key;
+        try { localStorage.setItem('smartrobe.vote.' + slug, key); } catch (e) {}
+        current = poll;
+        render(poll, T.thanks);
+      })
+      .catch(function () { render(current, T.error); })
+      .then(function () { sending = false; });
   };
 
   if (!slug) { render(null); return; }
